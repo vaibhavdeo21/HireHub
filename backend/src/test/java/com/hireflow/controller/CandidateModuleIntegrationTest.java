@@ -2,12 +2,12 @@ package com.hireflow.controller;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.hireflow.TestDatabaseCleaner;
 import com.hireflow.dto.request.*;
 import com.hireflow.enums.EmploymentType;
 import com.hireflow.enums.Role;
 import com.hireflow.enums.SkillProficiency;
 import com.hireflow.enums.WorkMode;
-import com.hireflow.repository.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,31 +34,11 @@ class CandidateModuleIntegrationTest {
 
     @Autowired private MockMvc mockMvc;
     @Autowired private ObjectMapper objectMapper;
-    @Autowired private AuditLogRepository auditLogRepository;
-    @Autowired private RefreshTokenRepository refreshTokenRepository;
-    @Autowired private ResumeRepository resumeRepository;
-    @Autowired private CandidateSkillRepository candidateSkillRepository;
-    @Autowired private EducationRepository educationRepository;
-    @Autowired private ExperienceRepository experienceRepository;
-    @Autowired private CertificationRepository certificationRepository;
-    @Autowired private CandidateProfileRepository candidateProfileRepository;
-    @Autowired private RecruiterProfileRepository recruiterProfileRepository;
-    @Autowired private CompanyRepository companyRepository;
-    @Autowired private UserRepository userRepository;
+    @Autowired private TestDatabaseCleaner databaseCleaner;
 
     @BeforeEach
     void cleanDb() {
-        auditLogRepository.deleteAll();
-        refreshTokenRepository.deleteAll();
-        resumeRepository.deleteAll();
-        candidateSkillRepository.deleteAll();
-        educationRepository.deleteAll();
-        experienceRepository.deleteAll();
-        certificationRepository.deleteAll();
-        candidateProfileRepository.deleteAll();
-        recruiterProfileRepository.deleteAll();
-        companyRepository.deleteAll();
-        userRepository.deleteAll();
+        databaseCleaner.cleanAll();
     }
 
     @Test

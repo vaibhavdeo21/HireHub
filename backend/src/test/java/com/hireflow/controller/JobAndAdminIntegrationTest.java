@@ -2,6 +2,7 @@ package com.hireflow.controller;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.hireflow.TestDatabaseCleaner;
 import com.hireflow.dto.request.*;
 import com.hireflow.entity.JobCategory;
 import com.hireflow.entity.User;
@@ -34,45 +35,15 @@ class JobAndAdminIntegrationTest {
     @Autowired private MockMvc mockMvc;
     @Autowired private ObjectMapper objectMapper;
     @Autowired private PasswordEncoder passwordEncoder;
-    @Autowired private AuditLogRepository auditLogRepository;
-    @Autowired private JobReportRepository jobReportRepository;
-    @Autowired private SavedJobRepository savedJobRepository;
-    @Autowired private JobSkillRepository jobSkillRepository;
-    @Autowired private JobRepository jobRepository;
+    @Autowired private TestDatabaseCleaner databaseCleaner;
     @Autowired private JobCategoryRepository jobCategoryRepository;
-    @Autowired private SkillRepository skillRepository;
-    @Autowired private CandidateSkillRepository candidateSkillRepository;
-    @Autowired private EducationRepository educationRepository;
-    @Autowired private ExperienceRepository experienceRepository;
-    @Autowired private CertificationRepository certificationRepository;
-    @Autowired private ResumeRepository resumeRepository;
-    @Autowired private RefreshTokenRepository refreshTokenRepository;
-    @Autowired private CandidateProfileRepository candidateProfileRepository;
-    @Autowired private RecruiterProfileRepository recruiterProfileRepository;
-    @Autowired private CompanyRepository companyRepository;
     @Autowired private UserRepository userRepository;
 
     private Long engineeringCatId;
 
     @BeforeEach
     void setup() {
-        auditLogRepository.deleteAll();
-        jobReportRepository.deleteAll();
-        savedJobRepository.deleteAll();
-        jobSkillRepository.deleteAll();
-        jobRepository.deleteAll();
-        jobCategoryRepository.deleteAll();
-        candidateSkillRepository.deleteAll();
-        educationRepository.deleteAll();
-        experienceRepository.deleteAll();
-        certificationRepository.deleteAll();
-        resumeRepository.deleteAll();
-        skillRepository.deleteAll();
-        refreshTokenRepository.deleteAll();
-        candidateProfileRepository.deleteAll();
-        recruiterProfileRepository.deleteAll();
-        companyRepository.deleteAll();
-        userRepository.deleteAll();
+        databaseCleaner.cleanAll();
 
         JobCategory cat = jobCategoryRepository.save(JobCategory.builder()
                 .name("Backend Development")

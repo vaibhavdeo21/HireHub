@@ -4,6 +4,7 @@ import com.hireflow.entity.JobApplication;
 import com.hireflow.enums.ApplicationStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
@@ -14,6 +15,12 @@ import java.util.List;
 import java.util.Optional;
 
 public interface JobApplicationRepository extends JpaRepository<JobApplication, Long>, JpaSpecificationExecutor<JobApplication> {
+
+    @Override
+    @EntityGraph(attributePaths = {"job", "job.company", "candidate", "candidate.user", "resume"})
+    Page<JobApplication> findAll(Specification<JobApplication> spec, Pageable pageable);
+
+    boolean existsByCandidateIdAndJobCompanyId(Long candidateId, Long companyId);
 
     boolean existsByJobIdAndCandidateId(Long jobId, Long candidateId);
 

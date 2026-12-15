@@ -6,10 +6,11 @@ import com.hireflow.dto.request.LoginRequest;
 import com.hireflow.dto.request.LogoutRequest;
 import com.hireflow.dto.request.RefreshTokenRequest;
 import com.hireflow.dto.request.RegisterRequest;
+import com.hireflow.TestDatabaseCleaner;
 import com.hireflow.entity.User;
 import com.hireflow.enums.Role;
 import com.hireflow.enums.UserStatus;
-import com.hireflow.repository.*;
+import com.hireflow.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,31 +39,14 @@ class AuthIntegrationTest {
     private ObjectMapper objectMapper;
 
     @Autowired
-    private RefreshTokenRepository refreshTokenRepository;
-
-    @Autowired
-    private AuditLogRepository auditLogRepository;
-
-    @Autowired
-    private CandidateProfileRepository candidateProfileRepository;
-
-    @Autowired
-    private RecruiterProfileRepository recruiterProfileRepository;
-
-    @Autowired
-    private CompanyRepository companyRepository;
+    private TestDatabaseCleaner databaseCleaner;
 
     @Autowired
     private UserRepository userRepository;
 
     @BeforeEach
     void cleanDb() {
-        auditLogRepository.deleteAll();
-        refreshTokenRepository.deleteAll();
-        candidateProfileRepository.deleteAll();
-        recruiterProfileRepository.deleteAll();
-        companyRepository.deleteAll();
-        userRepository.deleteAll();
+        databaseCleaner.cleanAll();
     }
 
     @Test
