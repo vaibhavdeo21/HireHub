@@ -67,7 +67,9 @@ public class SecurityConfig {
                                 "/api/v1/companies",
                                 "/api/v1/companies/{id:\\d+}",
                                 "/api/v1/categories/**",
-                                "/api/v1/skills/**").permitAll()
+                                "/api/v1/skills/**",
+                                "/api/v1/files/avatars/**",
+                                "/api/v1/files/logos/**").permitAll()
                         .requestMatchers(
                                 "/v3/api-docs/**",
                                 "/swagger-ui/**",
