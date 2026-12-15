@@ -115,7 +115,7 @@ public class AuthService {
     @Transactional(noRollbackFor = UnauthorizedException.class)
     public AuthResponse refresh(RefreshTokenRequest request, String clientIp) {
         String tokenHash = TokenHashUtil.sha256Hex(request.refreshToken());
-        RefreshToken existing = refreshTokenRepository.findByTokenHash(tokenHash)
+        RefreshToken existing = refreshTokenRepository.findByTokenHashForUpdate(tokenHash)
                 .orElseThrow(() -> new UnauthorizedException("Invalid refresh token."));
 
         User user = existing.getUser();

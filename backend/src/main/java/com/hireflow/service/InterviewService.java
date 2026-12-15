@@ -197,6 +197,9 @@ public class InterviewService {
 
     private void checkConflicts(
             Long recruiterId, Long candidateId, Instant start, Instant end, Long excludeInterviewId) {
+        // Acquire locks in deterministic order (recruiter -> candidate) to serialize concurrent scheduling checks.
+        recruiterProfileRepository.findLockedById(recruiterId);
+        candidateProfileRepository.findLockedById(candidateId);
         if (interviewRepository.hasRecruiterConflict(recruiterId, ACTIVE_STATUSES, start, end, excludeInterviewId)) {
             throw new ConflictException("Recruiter already has another interview scheduled in this time slot.");
         }
