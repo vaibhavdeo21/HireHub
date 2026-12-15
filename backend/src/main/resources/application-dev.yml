@@ -1,0 +1,12 @@
+spring:
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    com.hireflow: DEBUG
+    org.springframework.security: INFO
+    org.flywaydb: INFO

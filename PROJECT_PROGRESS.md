@@ -1,12 +1,13 @@
 # HireFlow — Project Progress Tracker
 
 ## Completed Modules
-- **Phase 1 — Planning & Architecture**: Finalized requirements, role permissions matrix, system architecture, 22-table database overview, folder structure, and acceptance criteria.
-- **Repository Baseline**: Added `.gitignore`, `.env.example`, `LICENSE` (MIT), and `PROJECT_PROGRESS.md`.
+- **Phase 1 — Planning & Architecture**: Finalized requirements, role permissions matrix, system architecture, database overview, folder structure, and acceptance criteria.
+- **Repository Baseline** (`4488fe0`): Added `.gitignore`, `.env.example`, `LICENSE` (MIT), and `PROJECT_PROGRESS.md`.
+- **Phase 2 — Database Design & Flyway Migrations** (`9f39513`): Created Mermaid ER diagram in `docs/database-erd.md` and PostgreSQL migrations `V1__init_schema.sql` (23 tables, indexes, constraints) and `V2__seed_reference_data.sql`.
+- **Phase 3 (Init) — Spring Boot & Maven Wrapper**: Configured Spring Boot `3.5.3` with Java 21, Maven Wrapper (`mvnw.cmd` / Maven `3.10.2`), PostgreSQL, Flyway, Spring Security, JJWT `0.12.6`, SpringDoc OpenAPI `2.8.6`, and verified `clean test` build.
 
 ## Pending Modules
-- **Phase 2 — Database Design**: Mermaid ERD, relational schema explanation, Flyway SQL migrations.
-- **Phase 3 — Backend Foundation**: Spring Boot 3.x initialization with Maven Wrapper (`mvnw.cmd`), Java 21, PostgreSQL + Flyway config, base entities, global exception handling, OpenAPI.
+- **Phase 3 (Core) — Layered Foundation & Entities**: JPA entities matching Flyway schema, enums, `ApiResponse<T>`, `GlobalExceptionHandler`, OpenAPI configuration.
 - **Phase 4 — Authentication & Security**: Registration, login, JWT access + rotating refresh tokens, logout revocation, BCrypt, rate limiting, audit logging.
 - **Phase 5 — Candidate Module**: Candidate profile, education, experience, certifications, skills, secure PDF resume upload/download.
 - **Phase 6 — Recruiter & Company Module**: Company management, job CRUD, dynamic search/filtering, admin moderation & category management.
@@ -19,13 +20,13 @@
 - **Phase 13 — Interview Preparation**: Technical defense guide.
 
 ## Latest Commit
-- Pending initial structure commit.
+- `feat(backend): initialize Spring Boot 3.5.3 with Maven Wrapper and Java 21` (preceded by `9f39513` and `4488fe0`).
 
 ## Tests Executed
-- Environment verification: Java 21.0.13.1 LTS (`javac 21.0.13.1`), Node `v24.13.0`, npm `11.6.2`, PostgreSQL 18 service running.
+- `.\mvnw.cmd clean test` (Java 21.0.13.1, Maven 3.10.2): `Tests run: 1, Failures: 0, Errors: 0, Skipped: 0` (`BUILD SUCCESS` in 56.850 s).
 
 ## Known Issues
-- `JAVA_HOME` is not present in the default inherited shell session environment; scripts set `JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot` explicitly when invoking `mvnw.cmd`.
+- `JAVA_HOME` is not present in the inherited shell session environment; terminal commands set `JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot` explicitly when running `mvnw.cmd`.
 
 ## Next Development Milestone
-- Initialize Spring Boot 3.x backend with Maven Wrapper (`mvnw.cmd`) and Java 21, design the full PostgreSQL schema & Flyway migrations, and verify the backend builds cleanly.
+- Implement Phase 3 core backend foundation: enums, JPA entities (verified against PostgreSQL schema), `ApiResponse<T>`, custom exceptions, `GlobalExceptionHandler`, and OpenAPI config.
